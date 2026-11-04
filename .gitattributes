@@ -1,0 +1,16 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Ensure shell scripts always retain Unix LF line endings (prevents \r errors in WSL2/Linux)
+*.sh text eol=lf
+
+# Python files
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+
+# Binary documents
+*.docx binary
+*.pdf binary
+

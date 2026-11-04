@@ -1,0 +1,31 @@
+# ==============================================================================
+# .gitignore — Tugas 5 Big Data Analysis
+# ==============================================================================
+
+# 1. Large Datasets (Exceeds GitHub 100 MB Limit)
+*.csv
+*.tsv
+*.zip
+*.tar.gz
+*.parquet
+
+# 2. Python Bytecode, Cache, and Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# 3. Microsoft Office Temporary & Lock Files
+~$*.docx
+~$*.xlsx
+*.tmp
+
+# 4. OS and Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

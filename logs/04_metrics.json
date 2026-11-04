@@ -1,0 +1,228 @@
+{
+  "dataset": "Cell Towers Worldwide (Europe vs Asia)",
+  "total_rows_combined": 225000,
+  "duration_seconds": 24.29,
+  "throughput_rows_sec": 9263.12,
+  "peak_memory_bytes": 61931,
+  "peak_memory_mb": 0.059,
+  "europe": {
+    "continent": "Europe",
+    "total_rows": 125000,
+    "elapsed_seconds": 12.16,
+    "throughput_rows_sec": 10279.73,
+    "avg_range_meters": 1547.45,
+    "avg_samples": 175.58,
+    "avg_signal_dbm": -87.51,
+    "radio_counts": {
+      "LTE": 97547,
+      "UMTS": 21222,
+      "GSM": 6231
+    },
+    "range_tiers": {
+      "microcell_le_1km": 56276,
+      "standard_1km_to_5km": 62473,
+      "macrocell_gt_5km": 6251
+    },
+    "top_countries": [
+      [
+        "Germany",
+        27406
+      ],
+      [
+        "France",
+        22395
+      ],
+      [
+        "United Kingdom",
+        19986
+      ],
+      [
+        "Italy",
+        17362
+      ],
+      [
+        "Spain",
+        15086
+      ],
+      [
+        "Poland",
+        10130
+      ],
+      [
+        "Netherlands",
+        7563
+      ],
+      [
+        "Sweden",
+        5072
+      ]
+    ],
+    "top_carriers": [
+      [
+        "O2 (Germany)",
+        9268
+      ],
+      [
+        "Telekom (Germany)",
+        9088
+      ],
+      [
+        "Vodafone (Germany)",
+        9050
+      ],
+      [
+        "Orange (France)",
+        7513
+      ],
+      [
+        "SFR (France)",
+        7461
+      ],
+      [
+        "Bouygues (France)",
+        7421
+      ],
+      [
+        "Vodafone (United Kingdom)",
+        6692
+      ],
+      [
+        "O2 (United Kingdom)",
+        6667
+      ],
+      [
+        "EE (United Kingdom)",
+        6627
+      ],
+      [
+        "Wind Tre (Italy)",
+        5838
+      ]
+    ],
+    "indonesia_stats": null
+  },
+  "asia": {
+    "continent": "Asia",
+    "total_rows": 100000,
+    "elapsed_seconds": 12.13,
+    "throughput_rows_sec": 8245.45,
+    "avg_range_meters": 2768.88,
+    "avg_samples": 175.26,
+    "avg_signal_dbm": -87.48,
+    "radio_counts": {
+      "LTE": 61866,
+      "UMTS": 22911,
+      "GSM": 14231,
+      "CDMA": 992
+    },
+    "range_tiers": {
+      "microcell_le_1km": 40066,
+      "standard_1km_to_5km": 49774,
+      "macrocell_gt_5km": 10160
+    },
+    "top_countries": [
+      [
+        "Indonesia",
+        24931
+      ],
+      [
+        "India",
+        19923
+      ],
+      [
+        "Japan",
+        15078
+      ],
+      [
+        "China",
+        14895
+      ],
+      [
+        "South Korea",
+        7939
+      ],
+      [
+        "Philippines",
+        7049
+      ],
+      [
+        "Thailand",
+        6117
+      ],
+      [
+        "Malaysia",
+        4068
+      ]
+    ],
+    "top_carriers": [
+      [
+        "Jio (India)",
+        6683
+      ],
+      [
+        "Vodafone Idea (India)",
+        6642
+      ],
+      [
+        "Airtel (India)",
+        6598
+      ],
+      [
+        "Indosat Ooredoo (Indonesia)",
+        6283
+      ],
+      [
+        "Telkomsel (Indonesia)",
+        6238
+      ],
+      [
+        "XL Axiata (Indonesia)",
+        6218
+      ],
+      [
+        "Smartfren (Indonesia)",
+        6192
+      ],
+      [
+        "NTT Docomo (Japan)",
+        5079
+      ],
+      [
+        "SoftBank (Japan)",
+        5017
+      ],
+      [
+        "China Unicom (China)",
+        5013
+      ]
+    ],
+    "indonesia_stats": {
+      "total_towers": 24931,
+      "radio_counts": {
+        "UMTS": 5626,
+        "LTE": 15491,
+        "GSM": 3551,
+        "CDMA": 263
+      },
+      "top_carriers": [
+        [
+          "Indosat Ooredoo",
+          6283
+        ],
+        [
+          "Telkomsel",
+          6238
+        ],
+        [
+          "XL Axiata",
+          6218
+        ],
+        [
+          "Smartfren",
+          6192
+        ]
+      ],
+      "avg_range_m": 2764.63
+    }
+  }
+}
