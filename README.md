@@ -24,19 +24,19 @@ Tugas5_BigData_Analysis/
 ├── prepare_dataset.py                 # Skrip penyiap metadata & generator dataset uji
 ├── run_hdfs_tugas5.sh                 # Skrip Bash otomasi upload HDFS & log kapasitas di WSL2
 ├── analyze_celltowers_standalone.py   # Program analitik Python Standalone O(1) RAM
+├── analyze_celltowers_spark.py        # Program analitik Apache Spark (PySpark + Spark SQL)
 ├── generate_laporan_docx.py           # Generator berkas laporan Microsoft Word (.docx)
 ├── Draft_Laporan_Tugas5.md            # Draf laporan lengkap BAB I s.d. BAB VI + checklist
 ├── Laporan_Tugas5_BigData_Maulana.docx # Berkas laporan Word formal siap tempel screenshot
 ├── metadata_summary.json              # Kamus metadata & checksum MD5
 └── logs/                              # Tempat penyimpanan file output log terminal
-    ├── 01_kapasitas_sebelum_upload.log
-    ├── 02_kapasitas_sesudah_upload.log
-    ├── 03_hdfs_fsck_blocks.log
     ├── 04_hasil_analisis_standalone.txt
-    └── 04_metrics.json
+    ├── 04_metrics.json
+    ├── 05_hasil_analisis_spark.txt
+    └── 05_metrics_spark.json
 ```
 
-> **Catatan:** Berkas dataset mentah `Europe.csv` dan `Asia.csv` **diabaikan oleh Git** (`.gitignore`) karena ukurannya yang mencapai gigabyte (melebihi batas maksimal 100 MB per file di GitHub).
+> **Catatan Dataset:** Berkas dataset mentah `Europe.csv` dan `Asia.csv` **diabaikan oleh Git** (`.gitignore`). Log benchmark di folder `logs/` (`225.000` baris) dihasilkan menggunakan data simulasi terstruktur dari `prepare_dataset.py --sample-test` yang mengikuti skema 16 kolom dataset Kaggle *Cell Towers Worldwide*, dan seluruh pipeline tetap kompatibel langsung dengan CSV asli Kaggle.
 
 ---
 
@@ -105,7 +105,18 @@ python3 analyze_celltowers_standalone.py Europe.csv Asia.csv
 
 ---
 
-### 5. Pembuatan Laporan Microsoft Word (`.docx`)
+### 5. Menjalankan Analisis Apache Spark / PySpark (Poin 6)
+
+Membaca langsung `Europe.csv` dan `Asia.csv` dari HDFS menggunakan **PySpark + Spark SQL** (dengan `.cache()` dan *Window Function* `ROW_NUMBER()`):
+```bash
+python3 analyze_celltowers_spark.py --master "local[*]"
+```
+- **Hasil Benchmark (225.000 baris):** Apache Spark selesai dalam **12,87 detik** (`17.481 baris/detik`) vs Python Standalone **24,29 detik** (`9.263 baris/detik`) — **1,89x lebih cepat** (`logs/05_hasil_analisis_spark.txt`).
+- Untuk pengujian cepat tanpa HDFS, tambahkan flag `--local`.
+
+---
+
+### 6. Pembuatan Laporan Microsoft Word (`.docx`)
 
 Jika ingin men-generate ulang dokumen Word terbaru:
 ```bash

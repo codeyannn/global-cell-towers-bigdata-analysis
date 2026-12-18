@@ -1,0 +1,12 @@
+{
+  "platform": "Apache Spark (PySpark + Spark SQL)",
+  "master": "local[*]",
+  "europe_input": "hdfs://localhost:9000/tugas5/cell_towers/Europe.csv",
+  "asia_input": "hdfs://localhost:9000/tugas5/cell_towers/Asia.csv",
+  "total_rows_combined": 225000,
+  "duration_seconds": 12.87,
+  "throughput_rows_sec": 17481.1,
+  "avg_range_europe_m": 1547.45,
+  "avg_range_asia_m": 2768.88,
+  "indonesia_total_towers": 24931
+}

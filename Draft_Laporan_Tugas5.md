@@ -233,7 +233,7 @@ Berikut urutan perintah terminal Ubuntu WSL2 beserta area tangkapan layar (*scre
 
 ### 1. Pengecekan Lingkungan & File Dataset Lokal
 ```bash
-cd "/mnt/c/Maulana/College/CODING/Semester 5/BIG_DATA_ANALYSIS/Tugas/Tugas5_BigData_Analysis"
+cd /path/to/global-cell-towers-bigdata-analysis
 ls -lh Europe.csv Asia.csv
 jps
 ```

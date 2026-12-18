@@ -1,0 +1,64 @@
+==================================================================================
+  HASIL ANALISIS APACHE SPARK (POIN 6 TUGAS 3): BENUA EROPA VS BENUA ASIA
+  Master: local[*] | Default Parallelism: 4
+==================================================================================
+Total Menara Dianalisis : 225,000 BTS (Eropa: 125,000 | Asia: 100,000)
+Durasi Komputasi Total  : 12.87 detik
+Throughput Pemrosesan   : 17,481 baris/detik
+----------------------------------------------------------------------------------
+
+[1] KOMPARASI ADOPSI TEKNOLOGI SELULER (RADIO: 4G LTE VS 3G/2G)
+Teknologi    | Eropa (Menara)     | Eropa (%)    | Asia (Menara)      | Asia (%)  
+----------------------------------------------------------------------------------
+CDMA         | 0                  | 0.00       % | 992                | 0.99     %
+GSM          | 6,231              | 4.98       % | 14,231             | 14.23    %
+LTE          | 97,547             | 78.04      % | 61,866             | 61.87    %
+UMTS         | 21,222             | 16.98      % | 22,911             | 22.91    %
+----------------------------------------------------------------------------------
+
+[2] KOMPARASI RADIUS CAKUPAN PEMANCAR (RANGE) & KEPADATAN SEL
+Rata-rata Radius Jangkauan : Eropa = 1,547.45 meter | Asia = 2,768.88 meter
+Klasifikasi Sel          | Eropa (Jumlah)   | Eropa (%)  | Asia (Jumlah)    | Asia (%)  
+----------------------------------------------------------------------------------
+Microcell (<= 1.000m)    | 56,276           | 45.02    % | 40,066           | 40.07    %
+Standard (1.001-5.000m)  | 62,473           | 49.98    % | 49,774           | 49.77    %
+Macrocell (> 5.000m)     | 6,251            | 5.00     % | 10,160           | 10.16    %
+----------------------------------------------------------------------------------
+
+[3] TOP 5 NEGARA DENGAN INFRASTRUKTUR BTS TERBANYAK
+  BENUA EROPA:
+    #1 Germany           : 27,406     menara (21.92%)
+    #2 France            : 22,395     menara (17.92%)
+    #3 United Kingdom    : 19,986     menara (15.99%)
+    #4 Italy             : 17,362     menara (13.89%)
+    #5 Spain             : 15,086     menara (12.07%)
+  BENUA ASIA:
+    #1 Indonesia         : 24,931     menara (24.93%)
+    #2 India             : 19,923     menara (19.92%)
+    #3 Japan             : 15,078     menara (15.08%)
+    #4 China             : 14,895     menara (14.89%)
+    #5 South Korea       : 7,939      menara (7.94%)
+----------------------------------------------------------------------------------
+
+[4] SPOTLIGHT KHUSUS: INFRASTRUKTUR TELEKOMUNIKASI INDONESIA (MCC 510)
+Total Menara Terdata di Indonesia : 24,931 BTS
+Rata-rata Radius Jangkauan        : 2764.63 meter
+Sebaran Teknologi di Indonesia    :
+  - LTE     : 15,491   menara (62.14%)
+  - UMTS    : 5,626    menara (22.57%)
+  - GSM     : 3,551    menara (14.24%)
+  - CDMA    : 263      menara (1.05%)
+Top Operator Seluler di Indonesia :
+  - Indosat Ooredoo   : 6,283    menara
+  - Telkomsel         : 6,238    menara
+  - XL Axiata         : 6,218    menara
+  - Smartfren         : 6,192    menara
+----------------------------------------------------------------------------------
+
+[5] PERBANDINGAN PERFORMA: PYTHON STANDALONE (POIN 5) VS APACHE SPARK (POIN 6)
+Platform                     | Total Baris    | Durasi (detik)   | Throughput (baris/s)
+----------------------------------------------------------------------------------
+Python Standalone (1 Core)   | 225,000        | 24.29            | 9,263
+Apache Spark (PySpark)       | 225,000        | 12.87            | 17,481
+Rasio Kecepatan (Speedup)    : 1.89x
+==================================================================================

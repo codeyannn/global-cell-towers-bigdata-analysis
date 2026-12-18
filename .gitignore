@@ -29,3 +29,18 @@ Thumbs.db
 .vscode/
 .idea/
 
+# 5. Secrets, Local Spark/Derby Runtime, & Private Coursework Deliverables
+.env
+.env.*
+derby.log
+metastore_db/
+demo_data/
+demo_sparksql_standalone.py
+Docs_*/
+Panduan_Poin6_Tugas3.md
+Laporan_Tugas3_*
+logs/01_kapasitas_sebelum_upload.log
+logs/02_kapasitas_sesudah_upload.log
+logs/03_hdfs_fsck_blocks.log
+
+

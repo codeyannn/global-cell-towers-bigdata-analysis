@@ -2,7 +2,7 @@
 # ==============================================================================
 # Script: run_hdfs_tugas5.sh
 # Purpose: Automate HDFS storage & disk capacity logging for Tugas 5
-# Dataset: Cell Towers Worldwide (Europe.csv & Asia.csv) - ~3 GB total
+# Dataset: Cell Towers Worldwide (Europe.csv & Asia.csv)
 # Environment: Ubuntu on WSL2 (Single-Node / Pseudo-Distributed HDFS)
 # ==============================================================================
 
@@ -54,16 +54,17 @@ if ! jps | grep -q "DataNode"; then
 fi
 
 # ------------------------------------------------------------------------------
-# 2. Check Local Dataset Files (Generate fallback if not yet downloaded)
+# 2. Check Local Dataset Files (Generate fallback if missing)
 # ------------------------------------------------------------------------------
 if [ ! -f "${EUROPE_FILE}" ] || [ ! -f "${ASIA_FILE}" ]; then
-    echo "[*] File Europe.csv atau Asia.csv belum lengkap di folder ${SCRIPT_DIR}."
+    echo "[*] File Europe.csv atau Asia.csv belum lengkap di ${SCRIPT_DIR}."
     echo "[*] Menjalankan prepare_dataset.py untuk menyiapkan file lokal..."
-    python3 "${SCRIPT_DIR}/prepare_dataset.py" --europe-path "${EUROPE_FILE}" --asia-path "${ASIA_FILE}" --size-europe-gb 1.5 --size-asia-gb 1.0
+    python3 "${SCRIPT_DIR}/prepare_dataset.py" --sample-test
 fi
 
 echo "[+] Local dataset files ready:"
-ls -lh "${EUROPE_FILE}" "${ASIA_FILE}" | awk '{print "      " $9, "(" $5 ")"}'
+echo "    Europe: ${EUROPE_FILE} ($(du -h "${EUROPE_FILE}" | cut -f1))"
+echo "    Asia  : ${ASIA_FILE} ($(du -h "${ASIA_FILE}" | cut -f1))"
 
 # ------------------------------------------------------------------------------
 # 3. Step 3A: Log Kapasitas Harddisk & HDFS SEBELUM Upload
@@ -93,15 +94,21 @@ echo "[*] Step 2: Logging Disk & HDFS capacity BEFORE upload -> ${LOG_BEFORE}"
 echo "[+] Log sebelum upload berhasil disimpan ke: ${LOG_BEFORE}"
 
 # ------------------------------------------------------------------------------
-# 4. Upload Datasets ke HDFS
+# 4. Upload Datasets ke HDFS (Menggunakan CD ke direktori agar aman dari spasi)
 # ------------------------------------------------------------------------------
 echo "[*] Step 3: Preparing HDFS directory ${HDFS_TARGET_DIR}..."
 hdfs dfs -mkdir -p "${HDFS_TARGET_DIR}"
 
 echo "[*] Uploading Europe.csv & Asia.csv to HDFS..."
 START_TIME=$(date +%s)
-hdfs dfs -put -f "${EUROPE_FILE}" "${HDFS_TARGET_DIR}/Europe.csv"
-hdfs dfs -put -f "${ASIA_FILE}" "${HDFS_TARGET_DIR}/Asia.csv"
+
+# Masuk ke direktori SCRIPT_DIR agar hdfs dfs -put membaca nama file relatif tanpa terganggu spasi path Windows
+(
+    cd "${SCRIPT_DIR}"
+    hdfs dfs -put -f "Europe.csv" "${HDFS_TARGET_DIR}/Europe.csv"
+    hdfs dfs -put -f "Asia.csv" "${HDFS_TARGET_DIR}/Asia.csv"
+)
+
 END_TIME=$(date +%s)
 UPLOAD_DURATION=$((END_TIME - START_TIME))
 echo "[+] Upload completed in ${UPLOAD_DURATION} seconds."
